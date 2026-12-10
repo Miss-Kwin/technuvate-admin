@@ -43,7 +43,7 @@ export function LoginForm() {
   };
   return (
     <>
-      <CardContent>
+      <CardContent className="mt-5 md:mt-0">
         <form id="login-form" onSubmit={form.handleSubmit(onSubmit)}>
           <FieldGroup>
             <Controller
@@ -114,7 +114,7 @@ export function LoginForm() {
                       {...field}
                       id="login-password"
                       type={showPassword ? "text" : "password"}
-                      placeholder="Enter your password"
+                      placeholder="**** *** ****"
                       autoComplete="current-password"
                       className="h-full rounded-none border-none bg-transparent px-0 shadow-none focus-visible:border-none focus-visible:ring-0"
                     />
@@ -128,10 +128,7 @@ export function LoginForm() {
                     >
                       <HugeiconsIcon
                         icon={showPassword ? ViewIcon : ViewOffSlashIcon}
-                        className={cn(
-                          "size-4 shrink-0 text-muted-foreground",
-                          fieldState.invalid && "text-destructive",
-                        )}
+                        className={cn("size-4 shrink-0 text-muted-foreground")}
                       />
                     </Button>
                   </div>
