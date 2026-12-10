@@ -11,7 +11,7 @@ import { loginSchema } from "../schemas/login.schema";
 import { toast } from "@/shared/components/ui/toast";
 import { Input } from "@/shared/components/ui/input";
 import { CardContent, CardFooter } from "@/shared/components/ui/card";
-import { Button } from "@/shared/components/ui/button";
+import { Button, buttonVariants } from "@/shared/components/ui/button";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   LockPasswordIcon,
@@ -21,6 +21,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import { useState } from "react";
 import { cn } from "cn";
+import Link from "next/link";
 
 export function LoginForm() {
   const [showPassword, setShowPassword] = useState<boolean>(false);
@@ -84,9 +85,19 @@ export function LoginForm() {
               control={form.control}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="login-password">
-                    Password <span className="text-destructive">*</span>
-                  </FieldLabel>
+                  <div className="flex items-center justify-between">
+                    <FieldLabel htmlFor="login-password">
+                      Password <span className="text-destructive">*</span>
+                    </FieldLabel>
+                    <Link
+                      href={"/auth/forgot-password"}
+                      className={cn(
+                        buttonVariants({ variant: "link", size: "sm" }),
+                      )}
+                    >
+                      Forgot Password?
+                    </Link>
+                  </div>
                   <div
                     className={`flex h-11 items-center gap-3 rounded-full border bg-input/20 px-4 transition-colors focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/30 ${
                       fieldState.invalid ? "border-destructive" : "border-input"
