@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Manrope, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/shared/utils/cn";
+import { Toaster } from "@/shared/components/ui/toast";
 
 const manrope700 = Manrope({
   variable: "--font-heading",
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       )}
     >
       <body className="min-h-full flex flex-col">{children}</body>
+      <Toaster />
     </html>
   );
 }
