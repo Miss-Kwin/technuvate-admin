@@ -11,7 +11,7 @@ import {
 export default function Home() {
   return (
     <div className="h-screen flex items-center justify-center">
-      <Card className="w-md bg-transparent shadow-none rounded-2xl">
+      <Card className="w-md rounded-2xl border-0 bg-transparent shadow-none ring-0 md:ring-1">
         <CardHeader>
           <CardTitle className="font-heading text-xl">
             Let’s get you signed in
