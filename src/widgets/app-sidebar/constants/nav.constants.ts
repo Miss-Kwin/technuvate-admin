@@ -1,4 +1,5 @@
 import {
+  AccountSetting01Icon,
   AppWindowIcon,
   BookOpen02Icon,
   BoxesIcon,
@@ -32,7 +33,7 @@ export const ADMIN_ROUTE_GROUPS = [
       {
         id: "user-management",
         label: "User Management",
-        icon: BookOpen02Icon,
+        icon: AccountSetting01Icon,
         roles: ["ADMIN"],
         children: [
           {
