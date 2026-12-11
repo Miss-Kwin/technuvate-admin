@@ -22,9 +22,11 @@ import {
 import { useState } from "react";
 import { cn } from "cn";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export function LoginForm() {
   const [showPassword, setShowPassword] = useState<boolean>(false);
+  const router = useRouter();
   const form = useForm<LoginTypes>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
@@ -40,6 +42,7 @@ export function LoginForm() {
       title: "Welcome back",
       description: "Login form is coming soon!",
     });
+    router.push("/");
   };
   return (
     <>

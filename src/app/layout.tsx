@@ -3,6 +3,7 @@ import { Manrope, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/shared/utils/cn";
 import { Toaster } from "@/shared/components/ui/toast";
+import { TooltipProvider } from "@/shared/components/ui/tooltip";
 
 const manrope700 = Manrope({
   variable: "--font-heading",
@@ -40,8 +41,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         dmSans.variable,
       )}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
-      <Toaster />
+      <body className="min-h-full flex flex-col">
+        <TooltipProvider>
+          {children}
+          <Toaster />
+        </TooltipProvider>
+      </body>
     </html>
   );
 }

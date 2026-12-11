@@ -8,7 +8,7 @@ import {
   CardTitle,
 } from "@/shared/components/ui/card";
 
-export default function Home() {
+export default function Login() {
   return (
     <div className="h-screen flex items-center justify-center">
       <Card className="w-md rounded-2xl border-0 bg-transparent shadow-none ring-0 md:ring-1">
