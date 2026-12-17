@@ -51,7 +51,11 @@ function RouteLink({
 
   if (child) {
     return (
-      <SidebarMenuSubButton render={link} isActive={active}>
+      <SidebarMenuSubButton
+        render={link}
+        isActive={active}
+        className="rounded-full hover:rounded-full hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-active:rounded-full data-active:bg-sidebar-primary/15 data-active:text-sidebar-primary [&>svg]:text-sidebar-primary"
+      >
         {icon}
         <span>{route.label}</span>
       </SidebarMenuSubButton>
@@ -59,14 +63,23 @@ function RouteLink({
   }
 
   return (
-    <SidebarMenuButton render={link} isActive={active} tooltip={route.label}>
+    <SidebarMenuButton
+      render={link}
+      isActive={active}
+      tooltip={{
+        children: route.label,
+        className:
+          "rounded-full bg-primary text-primary-foreground [&_[data-slot=tooltip-arrow]]:bg-primary [&_[data-slot=tooltip-arrow]]:fill-primary",
+      }}
+      className="h-9 gap-3 rounded-full px-2.5 text-[13px] text-sidebar-foreground/75 hover:rounded-full hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-active:rounded-full data-active:bg-sidebar-primary data-active:text-sidebar-primary-foreground data-active:hover:bg-sidebar-primary data-active:hover:text-sidebar-primary-foreground"
+    >
       {icon}
       <span>{route.label}</span>
     </SidebarMenuButton>
   );
 }
 
-export function AppSidebarNavigation() {
+export function SidebarNavigation() {
   const pathname = usePathname();
 
   return (
@@ -79,8 +92,10 @@ export function AppSidebarNavigation() {
         }
 
         return (
-          <SidebarGroup key={group.id}>
-            <SidebarGroupLabel>{group.groupLabel}</SidebarGroupLabel>
+          <SidebarGroup key={group.id} className="px-3 py-2">
+            <SidebarGroupLabel className="h-7 px-2 text-[11px] font-medium text-sidebar-foreground/50 group-data-[collapsible=icon]:hidden">
+              {group.groupLabel}
+            </SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 {routes.map((route) => {
@@ -102,7 +117,12 @@ export function AppSidebarNavigation() {
                         <SidebarMenuButton
                           type="button"
                           isActive={childIsActive}
-                          tooltip={route.label}
+                          tooltip={{
+                            children: route.label,
+                            className:
+                              "rounded-full bg-primary text-primary-foreground [&_[data-slot=tooltip-arrow]]:bg-primary [&_[data-slot=tooltip-arrow]]:fill-primary",
+                          }}
+                          className="h-9 gap-3 rounded-full px-2.5 text-[13px] text-sidebar-foreground/75 hover:rounded-full hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-active:rounded-full data-active:bg-sidebar-primary data-active:text-sidebar-primary-foreground data-active:hover:bg-sidebar-primary data-active:hover:text-sidebar-primary-foreground"
                         >
                           <HugeiconsIcon icon={route.icon} strokeWidth={2} />
                           <span>{route.label}</span>
