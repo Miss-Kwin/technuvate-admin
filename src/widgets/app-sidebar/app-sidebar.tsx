@@ -1,16 +1,29 @@
-import { Sidebar, SidebarContent } from "@/shared/components/ui/sidebar";
-import { AppSidebarHeader } from "./components/app-sidebar-header";
-import { AppSidebarNavigation } from "./components/app-sidebar-navigation";
-import { AppSidebarFooter } from "./components/app-sidebar-user";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarHeader,
+} from "@/shared/components/ui/sidebar";
+import { SidebarHeaderContent } from "./components/header";
+import { SidebarNavigation } from "./components/navigation";
+import { SidebarUser } from "./components/user";
 
 export function AppSidebar() {
   return (
-    <Sidebar collapsible="icon">
-      <AppSidebarHeader />
+    <Sidebar
+      variant="sidebar"
+      collapsible="icon"
+      className="[&_[data-slot=sidebar-inner]]:bg-sidebar [&_[data-slot=sidebar-inner]]:text-sidebar-foreground"
+    >
+      <SidebarHeader className="px-4 pb-5 pt-5">
+        <SidebarHeaderContent />
+      </SidebarHeader>
       <SidebarContent>
-        <AppSidebarNavigation />
+        <SidebarNavigation />
       </SidebarContent>
-      <AppSidebarFooter />
+      <SidebarFooter className="p-3">
+        <SidebarUser />
+      </SidebarFooter>
     </Sidebar>
   );
 }
