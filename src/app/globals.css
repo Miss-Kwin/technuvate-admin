@@ -43,12 +43,8 @@
   --color-brand-light: var(--brand-light);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
-  --color-success-soft: var(--success-soft);
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
-  --color-warning-soft: var(--warning-soft);
-  --color-role-admin: var(--role-admin);
-  --color-role-admin-soft: var(--role-admin-soft);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -93,15 +89,10 @@
   --sidebar-border: oklch(1 0 0 / 7%);
   --sidebar-ring: oklch(0.775 0.114 266);
 
-  --brand-light: oklch(0.775 0.114 266);
   --success: oklch(0.723 0.192 150);
-  --success-foreground: oklch(0.527 0.137 150);
-  --success-soft: oklch(0.968 0.021 159);
+  --success-foreground: oklch(0.21 0.032 265);
   --warning: oklch(0.769 0.165 70);
-  --warning-foreground: oklch(0.555 0.146 49);
-  --warning-soft: oklch(0.973 0.021 79);
-  --role-admin: oklch(0.491 0.241 293);
-  --role-admin-soft: oklch(0.96 0.02 298);
+  --warning-foreground: oklch(0.21 0.032 265);
 }
 
 .dark {
@@ -111,8 +102,8 @@
   --card-foreground: oklch(0.97 0.005 265);
   --popover: oklch(0.22 0.05 262);
   --popover-foreground: oklch(0.97 0.005 265);
-  --primary: oklch(0.775 0.114 266);
-  --primary-foreground: oklch(0.261 0.073 260);
+  --primary: oklch(0.364 0.115 263);
+  --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.27 0.05 262);
   --secondary-foreground: oklch(0.97 0.005 265);
   --muted: oklch(0.27 0.05 262);
@@ -138,15 +129,10 @@
   --sidebar-border: oklch(1 0 0 / 8%);
   --sidebar-ring: oklch(0.775 0.114 266);
 
-  --brand-light: oklch(0.775 0.114 266);
   --success: oklch(0.723 0.192 150);
-  --success-foreground: oklch(0.8 0.17 150);
-  --success-soft: oklch(0.723 0.192 150 / 15%);
+  --success-foreground: oklch(0.21 0.032 265);
   --warning: oklch(0.769 0.165 70);
-  --warning-foreground: oklch(0.83 0.15 75);
-  --warning-soft: oklch(0.769 0.165 70 / 15%);
-  --role-admin: oklch(0.7 0.18 293);
-  --role-admin-soft: oklch(0.7 0.18 293 / 15%);
+  --warning-foreground: oklch(0.21 0.032 265);
 }
 
 @layer base {
