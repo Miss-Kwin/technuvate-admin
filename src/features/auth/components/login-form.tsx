@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Field,
   FieldError,
@@ -5,15 +7,16 @@ import {
   FieldLabel,
 } from "@/shared/components/ui/field";
 import { Controller, useForm } from "react-hook-form";
-import { LoginTypes } from "../types/login.types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema } from "../schemas/login.schema";
-import { toast } from "@/shared/components/ui/toast";
+import { toast } from "@/shared/components/toast";
+import { useAuthStore } from "@/shared/stores/auth.store";
 import { Input } from "@/shared/components/ui/input";
 import { CardContent, CardFooter } from "@/shared/components/ui/card";
 import { Button, buttonVariants } from "@/shared/components/ui/button";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
+  CheckmarkCircle02Icon,
   LockPasswordIcon,
   User02Icon,
   ViewIcon,
@@ -23,11 +26,15 @@ import { useState } from "react";
 import { cn } from "cn";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useLoginMutation } from "../hooks/use-login";
+import { LoginDto } from "../types/auth.types";
 
 export function LoginForm() {
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const router = useRouter();
-  const form = useForm<LoginTypes>({
+  const { mutate: login, isPending } = useLoginMutation();
+  const setAuth = useAuthStore((state) => state.setAuth);
+  const form = useForm<LoginDto>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
       email: "",
@@ -36,13 +43,20 @@ export function LoginForm() {
     reValidateMode: "onChange",
   });
 
-  const onSubmit = () => {
-    toast.add({
-      type: "info",
-      title: "Welcome back",
-      description: "Login form is coming soon!",
+  const onSubmit = (data: LoginDto) => {
+    login(data, {
+      onSuccess: (response) => {
+        setAuth(response.data.user, response.data.accessToken);
+        form.reset();
+        toast.add({
+          icon: CheckmarkCircle02Icon,
+          color: "green",
+          title: "Welcome back",
+          description: response.message,
+        });
+        router.push("/");
+      },
     });
-    router.push("/");
   };
   return (
     <>
@@ -123,6 +137,7 @@ export function LoginForm() {
                     />
 
                     <Button
+                      type="button"
                       size={"icon"}
                       className={
                         "bg-transparent hover:bg-transparent focus:bg-transparent focus:outline-0 focus:border-0"
@@ -149,9 +164,10 @@ export function LoginForm() {
           <Button
             type="submit"
             form="login-form"
+            disabled={isPending}
             className={"w-full rounded-full py-5"}
           >
-            Continue
+            {isPending ? "Signing in..." : "Continue"}
           </Button>
         </Field>
       </CardFooter>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Manrope, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/shared/utils/cn";
-import { Toaster } from "@/shared/components/ui/toast";
+import { Toaster } from "@/shared/components/toast";
 import { TooltipProvider } from "@/shared/components/ui/tooltip";
 
 const manrope700 = Manrope({

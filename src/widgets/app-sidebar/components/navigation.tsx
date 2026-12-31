@@ -15,6 +15,7 @@ import {
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
+  useSidebar,
 } from "@/shared/components/ui/sidebar";
 import { ADMIN_ROUTE_GROUPS } from "../constants/nav.constants";
 import type {
@@ -60,10 +61,12 @@ function RouteLink({
       <SidebarMenuSubButton
         render={link}
         isActive={active}
-        className="rounded-full hover:rounded-full hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-active:rounded-full data-active:bg-sidebar-primary/15 data-active:text-sidebar-primary [&>svg]:text-sidebar-primary"
+        className="h-9 pl-3 text-sm hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground [&>svg]:text-sidebar-primary"
       >
         {icon}
-        <span>{route.label}</span>
+        <span className="group-data-[collapsible=icon]:hidden">
+          {route.label}
+        </span>
       </SidebarMenuSubButton>
     );
   }
@@ -77,10 +80,12 @@ function RouteLink({
         className:
           "rounded-full bg-primary text-primary-foreground [&_[data-slot=tooltip-arrow]]:bg-primary [&_[data-slot=tooltip-arrow]]:fill-primary",
       }}
-      className="h-9 gap-3 rounded-full px-2.5 text-[13px] text-sidebar-foreground/75 hover:rounded-full hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-active:rounded-full data-active:bg-sidebar-primary data-active:text-sidebar-primary-foreground data-active:hover:bg-sidebar-primary data-active:hover:text-sidebar-primary-foreground"
+      className="h-10 gap-3 px-3 text-sm text-sidebar-foreground/85 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-semibold data-active:text-sidebar-accent-foreground group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
     >
       {icon}
-      <span>{route.label}</span>
+      <span className="group-data-[collapsible=icon]:hidden">
+        {route.label}
+      </span>
     </SidebarMenuButton>
   );
 }
@@ -92,42 +97,53 @@ function ExpandableRoute({
   route: NavRouteParent;
   pathname: string;
 }) {
+  const { setOpen: setSidebarOpen, state: sidebarState } = useSidebar();
   const [open, setOpen] = useState(false);
   const children = route.children.filter((child) => hasAccess(child));
+  const childIsActive = children.some((child) =>
+    isCurrentRoute(pathname, child.href),
+  );
+  const isOpen = open || childIsActive;
 
   if (children.length === 0) {
     return null;
   }
-
-  const childIsActive = children.some((child) =>
-    isCurrentRoute(pathname, child.href),
-  );
 
   return (
     <SidebarMenuItem>
       <SidebarMenuButton
         type="button"
         isActive={childIsActive}
-        aria-expanded={open}
+        aria-expanded={isOpen}
         aria-controls={`${route.id}-submenu`}
-        onClick={() => setOpen((wasOpen) => !wasOpen)}
+        onClick={() => {
+          if (sidebarState === "collapsed") {
+            setSidebarOpen(true);
+            setOpen(true);
+            return;
+          }
+
+          setOpen((wasOpen) => !wasOpen);
+        }}
         tooltip={{
           children: route.label,
           className:
             "rounded-full bg-primary text-primary-foreground [&_[data-slot=tooltip-arrow]]:bg-primary [&_[data-slot=tooltip-arrow]]:fill-primary",
         }}
-        className="h-9 gap-3 rounded-full px-2.5 text-[13px] text-sidebar-foreground/75 hover:rounded-full hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-active:rounded-full data-active:bg-sidebar-primary data-active:text-sidebar-primary-foreground data-active:hover:bg-sidebar-primary data-active:hover:text-sidebar-primary-foreground"
+        className="h-10 gap-3 px-3 text-sm text-sidebar-foreground/85 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-semibold data-active:text-sidebar-accent-foreground group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
       >
         <HugeiconsIcon icon={route.icon} strokeWidth={2} />
-        <span>{route.label}</span>
-        <span className="ml-auto flex size-5 shrink-0 items-center justify-center rounded-full bg-sidebar-accent text-sidebar-accent-foreground/70 transition-colors group-data-[collapsible=icon]:hidden">
+        <span className="group-data-[collapsible=icon]:hidden">
+          {route.label}
+        </span>
+        <span className="ml-auto flex size-6 shrink-0 items-center justify-center text-sidebar-foreground/60 group-data-[collapsible=icon]:hidden">
           <HugeiconsIcon
             icon={ChevronDownIcon}
-            className={`size-3.5 transition-transform duration-200 ${open ? "rotate-180" : "rotate-0"}`}
+            className={`size-3.5 transition-transform duration-200 ${isOpen ? "rotate-180" : "rotate-0"}`}
           />
         </span>
       </SidebarMenuButton>
-      {open && (
+      {isOpen && (
         <SidebarMenuSub id={`${route.id}-submenu`}>
           {children.map((child) => (
             <SidebarMenuSubItem key={child.id}>
@@ -157,8 +173,11 @@ export function SidebarNavigation() {
         }
 
         return (
-          <SidebarGroup key={group.id} className="px-3 py-2">
-            <SidebarGroupLabel className="h-7 px-2 text-[11px] font-medium text-sidebar-foreground/50 group-data-[collapsible=icon]:hidden">
+          <SidebarGroup
+            key={group.id}
+            className="py-3 group-data-[collapsible=icon]:px-1"
+          >
+            <SidebarGroupLabel className="h-8 px-3 text-[10px] font-light tracking-wide uppercase text-sidebar-foreground/60 group-data-[collapsible=icon]:hidden">
               {group.groupLabel}
             </SidebarGroupLabel>
             <SidebarGroupContent>
