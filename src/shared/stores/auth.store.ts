@@ -1,5 +1,5 @@
+import { AuthUser } from "@/features/auth";
 import { create } from "zustand";
-import type { AuthUser } from "../types/user.types";
 
 interface AuthStore {
   user: AuthUser | null;
