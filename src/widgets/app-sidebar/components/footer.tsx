@@ -1,6 +1,7 @@
 "use client";
 
 import { Avatar, AvatarFallback } from "@/shared/components/ui/avatar";
+import { RoleBadge } from "@/shared/components/role-badge";
 import { useAuthStore } from "@/shared/stores/auth.store";
 import { ChevronDoubleCloseIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -25,9 +26,7 @@ export function SidebarFooterContent() {
           </span>
         )}
         {user?.role && (
-          <span className="truncate text-xs leading-tight text-sidebar-foreground/65">
-            {user?.role}
-          </span>
+          <RoleBadge role={user.role} />
         )}
       </div>
       <HugeiconsIcon
