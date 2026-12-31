@@ -15,7 +15,7 @@ export function AppSidebar() {
       collapsible="icon"
       className="[&_[data-slot=sidebar-inner]]:bg-sidebar [&_[data-slot=sidebar-inner]]:text-sidebar-foreground"
     >
-      <SidebarHeader className="border-b border-sidebar-border px-3 py-3 group-data-[collapsible=icon]:px-1.5">
+      <SidebarHeader className=" px-3 group-data-[collapsible=icon]:px-1.5">
         <SidebarHeaderContent />
       </SidebarHeader>
       <SidebarContent className="py-2">
