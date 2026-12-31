@@ -1,38 +1,68 @@
 "use client";
 
 import { Avatar, AvatarFallback } from "@/shared/components/ui/avatar";
-import { RoleBadge } from "@/shared/components/role-badge";
-import { useAuthStore } from "@/shared/stores/auth.store";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+} from "@/shared/components/ui/dropdown-menu";
 import { ChevronDoubleCloseIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarSeparator,
+  useSidebar,
+} from "@/shared/components/ui/sidebar";
+import { useAuthStore } from "@/shared/stores/auth.store";
+import { FooterDropdown } from "./footer-dropdown";
+import { RoleBadge } from "@/shared/components/role-badge";
 
 export function SidebarFooterContent() {
   const user = useAuthStore((state) => state.user);
-  const initials = user
-    ? `${user.firstName[0] ?? ""}${user.lastName[0] ?? ""}`.toUpperCase()
-    : "TN";
+  const { state } = useSidebar();
 
   return (
-    <div className="flex items-center gap-3 border-t border-sidebar-border px-2 pt-4 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
-      <Avatar className="size-9 shrink-0">
-        <AvatarFallback className="bg-sidebar-accent text-xs font-semibold text-sidebar-accent-foreground">
-          {initials}
-        </AvatarFallback>
-      </Avatar>
-      <div className="flex min-w-0 flex-1 flex-col gap-1 group-data-[collapsible=icon]:hidden">
-        {user?.firstName && user.lastName && (
-          <span className="truncate text-sm font-semibold leading-tight text-sidebar-foreground">
-            {`${user?.firstName} ${user?.lastName.slice(0, 1)}.`}
-          </span>
-        )}
-        {user?.role && (
-          <RoleBadge role={user.role} />
-        )}
-      </div>
-      <HugeiconsIcon
-        icon={ChevronDoubleCloseIcon}
-        className="rotate-90 size-4 text-sidebar-foreground/60 group-data-[collapsible=icon]:hidden"
-      />
-    </div>
+    <>
+      <SidebarSeparator className="mx-auto w-[calc(100%-1rem)]" />
+      <SidebarMenuItem>
+        <SidebarMenu>
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              className="focus:border-none!"
+              render={
+                <SidebarMenuButton
+                  size="lg"
+                  className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+                >
+                  <Avatar className="h-8 w-8 rounded-full">
+                    {/* <AvatarImage src={avatar} /> */}
+                    <AvatarFallback>
+                      {user?.firstName && user?.lastName
+                        ? `${user.firstName.charAt(0).toLocaleUpperCase()}${user.lastName.charAt(0).toLocaleUpperCase()}`
+                        : "TN"}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div className="grid flex-1 text-left text-sm leading-tight">
+                    <span className="truncate font-medium">
+                      {user?.displayName
+                        ? `${user.displayName}`
+                        : "No Display Name"}
+                    </span>
+                    {user?.role && <RoleBadge role={user?.role} />}
+                  </div>
+                  <HugeiconsIcon
+                    icon={ChevronDoubleCloseIcon}
+                    className="rotate-90 size-4 text-sidebar-foreground/60 group-data-[collapsible=icon]:hidden"
+                  />
+                </SidebarMenuButton>
+              }
+            ></DropdownMenuTrigger>
+
+            <FooterDropdown sidebarState={state} user={user} />
+          </DropdownMenu>
+        </SidebarMenu>
+      </SidebarMenuItem>
+    </>
   );
 }
