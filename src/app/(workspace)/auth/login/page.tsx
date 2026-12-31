@@ -1,6 +1,6 @@
 "use client";
 
-import { LoginForm } from "@/features/login";
+import { LoginForm } from "@/features/auth";
 import {
   Card,
   CardDescription,
