@@ -7,7 +7,6 @@ import { getQueryClient } from "@/shared/utils/query-client";
 import { useAuthStore } from "@/shared/stores/auth.store";
 import { Loading } from "@/shared/components/loading";
 import { SidebarInset, SidebarProvider } from "@/shared/components/ui/sidebar";
-import { AppHeader } from "@/widgets/app-header";
 import { AppSidebar } from "@/widgets/app-sidebar";
 
 export default function WorkspaceLayout({ children }: LayoutProps<"/">) {
@@ -37,10 +36,7 @@ export default function WorkspaceLayout({ children }: LayoutProps<"/">) {
               <AppSidebar />
             </aside>
             <SidebarInset className="p-3">
-              <header>
-                <AppHeader />
-              </header>
-              <main>{children}</main>
+              <main className="min-h-0 flex-1">{children}</main>
             </SidebarInset>
           </SidebarProvider>
         </div>

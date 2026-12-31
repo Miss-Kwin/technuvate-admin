@@ -6,7 +6,7 @@ import {
 } from "@/shared/components/ui/sidebar";
 import { SidebarHeaderContent } from "./components/header";
 import { SidebarNavigation } from "./components/navigation";
-import { SidebarUser } from "./components/user";
+import { SidebarFooterContent } from "./components/footer";
 
 export function AppSidebar() {
   return (
@@ -15,14 +15,14 @@ export function AppSidebar() {
       collapsible="icon"
       className="[&_[data-slot=sidebar-inner]]:bg-sidebar [&_[data-slot=sidebar-inner]]:text-sidebar-foreground"
     >
-      <SidebarHeader className="px-4 pb-5 pt-5">
+      <SidebarHeader className="border-b border-sidebar-border px-3 py-3 group-data-[collapsible=icon]:px-1.5">
         <SidebarHeaderContent />
       </SidebarHeader>
-      <SidebarContent>
+      <SidebarContent className="py-2">
         <SidebarNavigation />
       </SidebarContent>
-      <SidebarFooter className="p-3">
-        <SidebarUser />
+      <SidebarFooter className="px-3 pb-3 pt-0 group-data-[collapsible=icon]:px-1.5">
+        <SidebarFooterContent />
       </SidebarFooter>
     </Sidebar>
   );
