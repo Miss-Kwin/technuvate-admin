@@ -61,7 +61,7 @@ function RouteLink({
       <SidebarMenuSubButton
         render={link}
         isActive={active}
-        className="h-9 rounded-md pl-3 text-sm hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground [&>svg]:text-sidebar-primary"
+        className="h-9 pl-3 text-sm hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground [&>svg]:text-sidebar-primary"
       >
         {icon}
         <span className="group-data-[collapsible=icon]:hidden">
@@ -80,7 +80,7 @@ function RouteLink({
         className:
           "rounded-full bg-primary text-primary-foreground [&_[data-slot=tooltip-arrow]]:bg-primary [&_[data-slot=tooltip-arrow]]:fill-primary",
       }}
-      className="h-10 gap-3 rounded-md px-3 text-sm text-sidebar-foreground/85 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-semibold data-active:text-sidebar-accent-foreground group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
+      className="h-10 gap-3 px-3 text-sm text-sidebar-foreground/85 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-semibold data-active:text-sidebar-accent-foreground group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
     >
       {icon}
       <span className="group-data-[collapsible=icon]:hidden">
@@ -130,7 +130,7 @@ function ExpandableRoute({
           className:
             "rounded-full bg-primary text-primary-foreground [&_[data-slot=tooltip-arrow]]:bg-primary [&_[data-slot=tooltip-arrow]]:fill-primary",
         }}
-        className="h-10 gap-3 rounded-md px-3 text-sm text-sidebar-foreground/85 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-semibold data-active:text-sidebar-accent-foreground group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
+        className="h-10 gap-3 px-3 text-sm text-sidebar-foreground/85 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-semibold data-active:text-sidebar-accent-foreground group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
       >
         <HugeiconsIcon icon={route.icon} strokeWidth={2} />
         <span className="group-data-[collapsible=icon]:hidden">
