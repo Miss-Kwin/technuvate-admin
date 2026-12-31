@@ -2,8 +2,9 @@
 
 import { useMutation } from "@tanstack/react-query";
 import { authService } from "../services/auth.service";
-import { toast } from "@/shared/components/ui/toast";
+import { toast } from "@/shared/components/toast";
 import { getApiErrorMessage } from "@/shared/utils/get-api-error-message";
+import { MultiplicationSignCircleIcon } from "@hugeicons/core-free-icons";
 
 export function useLoginMutation() {
   return useMutation({
@@ -13,7 +14,8 @@ export function useLoginMutation() {
     },
     onError: (error) => {
       toast.add({
-        type: "error",
+        icon: MultiplicationSignCircleIcon,
+        color: "red",
         title: "Login failed",
         description: getApiErrorMessage(error),
       });

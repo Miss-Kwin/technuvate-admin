@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { InformationCircleIcon } from "@hugeicons/core-free-icons";
 import { Avatar, AvatarFallback } from "@/shared/components/ui/avatar";
 import {
   DropdownMenuContent,
@@ -10,6 +11,7 @@ import {
   DropdownMenuSeparator,
 } from "@/shared/components/ui/dropdown-menu";
 import type { AuthUser } from "@/shared/types/user.types";
+import { toast } from "@/shared/components/toast";
 import { FOOTER_LINKS } from "../constants/footer-links.constants";
 
 interface FooterDropdownProps {
@@ -22,6 +24,15 @@ export function FooterDropdown({ user, sidebarState }: FooterDropdownProps) {
     user?.firstName && user.lastName
       ? `${user.firstName.charAt(0).toLocaleUpperCase()}${user.lastName.charAt(0).toLocaleUpperCase()}`
       : null;
+
+  const handleLogoutClick = () => {
+    toast.add({
+      icon: InformationCircleIcon,
+      color: "purple",
+      title: "Logout is not available yet",
+      description: "The logout action has not been connected.",
+    });
+  };
 
   return (
     <DropdownMenuContent
@@ -60,7 +71,11 @@ export function FooterDropdown({ user, sidebarState }: FooterDropdownProps) {
           </DropdownMenuItem>
         ))}
       </DropdownMenuGroup>
-      <DropdownMenuItem variant="destructive" className="font-medium">
+      <DropdownMenuItem
+        variant="destructive"
+        className="font-medium"
+        onClick={handleLogoutClick}
+      >
         Log out
       </DropdownMenuItem>
     </DropdownMenuContent>

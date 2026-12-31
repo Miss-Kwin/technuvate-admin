@@ -9,13 +9,14 @@ import {
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema } from "../schemas/login.schema";
-import { toast } from "@/shared/components/ui/toast";
+import { toast } from "@/shared/components/toast";
 import { useAuthStore } from "@/shared/stores/auth.store";
 import { Input } from "@/shared/components/ui/input";
 import { CardContent, CardFooter } from "@/shared/components/ui/card";
 import { Button, buttonVariants } from "@/shared/components/ui/button";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
+  CheckmarkCircle02Icon,
   LockPasswordIcon,
   User02Icon,
   ViewIcon,
@@ -48,7 +49,8 @@ export function LoginForm() {
         setAuth(response.data.user, response.data.accessToken);
         form.reset();
         toast.add({
-          type: "success",
+          icon: CheckmarkCircle02Icon,
+          color: "green",
           title: "Welcome back",
           description: response.message,
         });
